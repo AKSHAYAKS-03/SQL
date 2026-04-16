@@ -6,8 +6,7 @@ CREATE TABLE Orders (
     FOREIGN KEY (EmployeeId) REFERENCES Employees(Id)
 );
 
-datetime('now')
-INSERT INTO Orders (EmployeeId, Amount, OrderDate) VALUES
+INSERT INTO Orders (EmployeeId, Amount) VALUES
 (1, 1000),
 (2, 2000),
 (3, 1500),
@@ -24,3 +23,9 @@ FROM Employees e
 INNER JOIN Orders o
 ON e.Id = o.EmployeeId;
 
+SELECT e.Name, o.Amount ,o.OrderDate
+FROM Employees e
+LEFT JOIN Orders o
+ON e.Id = o.EmployeeId;
+
+drop TABLE Orders
